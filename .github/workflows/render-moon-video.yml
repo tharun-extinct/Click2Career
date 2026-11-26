@@ -24,6 +24,14 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: video/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate Kokoro narration
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install kokoro soundfile
+          python scripts/generate_narration.py
       - name: Install dependencies
         run: npm ci
       - name: Render video

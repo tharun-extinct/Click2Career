@@ -1,6 +1,6 @@
 # Moon tidal-locking — Remotion composition
 
-An explainer rendered at 1920×1080, 30 fps, 40 seconds. It uses `@remotion/three` with procedural Earth and lunar surface textures, 3D lighting, an exaggerated rock-tide bulge, a fixed near-side marker, and four narrated visual beats.
+An explainer rendered at 1920×1080, 30 fps, 57 seconds. It uses `@remotion/three` with textured Earth and lunar surfaces, 3D lighting, an exaggerated rock-tide bulge, a fixed near-side marker, and four narrated visual beats. Narration is synthesized with the local, open-source Kokoro `af_heart` voice during CI.
 
 ```powershell
 npm install

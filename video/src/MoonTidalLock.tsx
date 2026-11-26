@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {useLoader} from '@react-three/fiber';
-import {Easing, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Audio, Easing, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
@@ -61,7 +61,7 @@ const TidalArrows:React.FC<{visible:number}>=({visible})=> <group visible={visib
  </group>;
 
 const Scene:React.FC=()=>{
- const f=useCurrentFrame(); const phase=f/1200; const orbit=f*.014; const cameraZ=interpolate(f,[0,200,970,1200],[16,13,15,13],clamp);
+ const f=useCurrentFrame(); const phase=f/1710; const orbit=f*.011; const cameraZ=interpolate(f,[0,280,1330,1710],[16,13,15,13],clamp);
  return <ThreeCanvas width={1920} height={1080} camera={{position:[0,5,cameraZ],fov:34}} gl={{antialias:true}}>
   <color attach="background" args={["#03040b"]}/><fog attach="fog" args={["#03040b",18,62]}/>
   <ambientLight intensity={.12}/><pointLight position={[-6,7,8]} intensity={750} color="#d7e8ff" distance={28}/><pointLight position={[9,1,2]} intensity={180} color="#ffca89" distance={14}/>
@@ -69,10 +69,10 @@ const Scene:React.FC=()=>{
  </ThreeCanvas>;
 };
 
-const Copy:React.FC=()=>{const f=useCurrentFrame(); const {fps}=useVideoConfig(); const caption=f<220?'THE YOUNG MOON SPINS AHEAD':f<470?'EARTH RAISES TIDES IN SOLID ROCK':f<780?'ROCK FLEXING DRAINS SPIN ENERGY':'ONE ROTATION. ONE ORBIT.'; const body=f<220?'Early on, the Moon turned much faster than it moved around Earth.':f<470?'Earth pulls a little harder on the near side than the far side, stretching the Moon by metres.':f<780?'The moving bulge flexes rock. Internal friction turns a tiny amount of spin into heat — over billions of years.':'The Moon now makes one turn for every orbit. Its marked near-side hemisphere keeps facing Earth.'; const show=spring({frame:f%250,fps,config:{damping:180,mass:.5}});return <div style={{position:'absolute',zIndex:10,inset:0,color:'white',fontFamily:'Arial, sans-serif',pointerEvents:'none',background:'radial-gradient(circle at 50% 50%, transparent 45%, rgba(0,0,0,.48) 115%)'}}>
+const Copy:React.FC=()=>{const f=useCurrentFrame(); const {fps}=useVideoConfig(); const caption=f<300?'THE YOUNG MOON SPINS AHEAD':f<645?'EARTH RAISES TIDES IN SOLID ROCK':f<1075?'ROCK FLEXING DRAINS SPIN ENERGY':'ONE ROTATION. ONE ORBIT.'; const body=f<300?'Early on, the Moon turned much faster than it orbited Earth.':f<645?'Earth pulls a little harder on the near side than the far side, stretching the Moon by metres.':f<1075?'The moving bulge flexes rock. Internal friction turns a tiny amount of spin into heat — over billions of years.':'The Moon now makes one turn for every orbit. Its marked near-side hemisphere keeps facing Earth.'; const show=spring({frame:f%340,fps,config:{damping:180,mass:.5}});return <div style={{position:'absolute',zIndex:10,inset:0,color:'white',fontFamily:'Arial, sans-serif',pointerEvents:'none',background:'radial-gradient(circle at 50% 50%, transparent 45%, rgba(0,0,0,.48) 115%)'}}>
  <div style={{position:'absolute',top:74,left:88,opacity:show,transform:`translateY(${(1-show)*18}px)`,maxWidth:680}}><div style={{fontSize:18,letterSpacing:6,color:'#96e8f0',fontWeight:700}}>GRAVITY, TIME &amp; TIDAL LOCKING</div><div style={{fontSize:64,lineHeight:1.02,fontWeight:800,letterSpacing:-2,marginTop:17}}>{caption}</div><div style={{fontSize:25,lineHeight:1.38,color:'#d3d9e5',marginTop:22,maxWidth:610}}>{body}</div></div>
  <div style={{position:'absolute',bottom:72,left:88,fontSize:17,letterSpacing:2,color:'#aeb9cb'}}>EXAGGERATED SCALE · REAL PHYSICS</div>
  {f>760&&<div style={{position:'absolute',right:100,bottom:90,textAlign:'right'}}><div style={{fontSize:76,fontWeight:800,color:'#ffdc9d'}}>27.3 DAYS</div><div style={{fontSize:22,color:'#d2d9e9'}}>spin period = orbital period</div></div>}
  </div>};
 
-export const MoonTidalLock:React.FC=()=> <><Scene/><Copy/></>;
+export const MoonTidalLock:React.FC=()=> <><Scene/><Copy/><Audio src={staticFile('narration.wav')} /></>;
