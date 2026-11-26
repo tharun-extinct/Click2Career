@@ -1,0 +1,37 @@
+name: Render moon tidal-locking video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/**'
+      - '.github/workflows/render-moon-video.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render MP4
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: video
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Render video
+        run: npx remotion render src/index.ts MoonTidalLock out/moon-tidal-lock.mp4 --gl=swangle --concurrency=2
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: moon-tidal-lock-mp4
+          path: video/out/moon-tidal-lock.mp4
+          if-no-files-found: error
+          retention-days: 7
